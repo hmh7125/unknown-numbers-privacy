@@ -39,7 +39,9 @@ html[dir="rtl"] body { font-family:'Cairo','Segoe UI',Tahoma,Arial,sans-serif; }
 .meta-chip code { background:rgba(255,255,255,0.14); border:none; padding:1px 6px; border-radius:5px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; color:#E0F2FE; }
 .container { max-width:1120px; margin:-38px auto 56px; padding:0 20px; }
 .highlights { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; margin-bottom:26px; }
-.hl-card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:18px 18px; box-shadow:var(--shadow); display:flex; align-items:flex-start; gap:13px; }
+.hl-card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:16px 18px; box-shadow:var(--shadow); display:flex; align-items:flex-start; gap:13px; }
+.hl-card h3 { margin:0 0 4px; font-size:0.94rem; font-weight:800; color:var(--navy); line-height:1.35; }
+.hl-card p { margin:0; font-size:0.83rem; color:var(--muted); line-height:1.5; }
 .hl-icon { width:40px; height:40px; flex-shrink:0; border-radius:10px; display:flex; align-items:center; justify-content:center; }
 .ic-blue { background:#EFF6FF; color:#1D4ED8; }
 .ic-slate { background:#F1F5F9; color:#334155; }
@@ -50,11 +52,11 @@ html[dir="rtl"] body { font-family:'Cairo','Segoe UI',Tahoma,Arial,sans-serif; }
 .toc a { display:block; text-decoration:none; color:var(--text); font-size:0.85rem; font-weight:600; padding:6px 10px; border-radius:8px; margin-bottom:3px; transition:background 0.14s,color 0.14s; }
 .toc a:hover { background:#EFF6FF; color:var(--primary); }
 .toc hr { border:none; border-top:1px solid var(--border); margin:11px 0; }
-.doc-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:32px 34px; box-shadow:var(--shadow); margin-bottom:22px; }
+.doc-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:32px 34px; box-shadow:var(--shadow); margin-bottom:22px; scroll-margin-top:86px; }
 @media (max-width:640px) { .doc-card { padding:22px 18px; } .nav-links { display:none; } }
 .section-kicker { display:inline-block; font-size:0.74rem; font-weight:800; letter-spacing:0.04em; color:var(--primary-dark); background:#EFF6FF; padding:4px 10px; border-radius:8px; margin-bottom:10px; }
 .doc-card h2 { margin:0 0 16px; font-size:1.45rem; font-weight:800; color:var(--navy); letter-spacing:-0.01em; }
-.clause { padding:18px 0; border-top:1px solid var(--border); }
+.clause { padding:18px 0; border-top:1px solid var(--border); scroll-margin-top:86px; }
 .clause:first-of-type { border-top:none; padding-top:4px; }
 .clause h3 { margin:0 0 9px; font-size:1.05rem; font-weight:800; color:var(--primary-dark); display:flex; align-items:center; gap:10px; }
 .num-badge { display:inline-flex; align-items:center; justify-content:center; width:25px; height:25px; border-radius:7px; background:#EFF6FF; color:var(--primary); font-size:0.8rem; font-weight:800; flex-shrink:0; }
@@ -223,8 +225,8 @@ html[lang="ar"] .inline-en { display:none; }
 </div>
 <div class="field"><label for="en-reason">Details / Reason *</label><textarea id="en-reason" rows="3" required placeholder="Briefly explain your removal or correction request..."></textarea></div>
 <div class="btn-row">
-<button id="en-submit" class="cta-btn" type="submit">Submit Removal Request</button>
-<button class="sec-btn" type="button" onclick="openRemovalGmail('en')">Send via Gmail</button>
+<button id="en-submit" class="cta-btn" type="submit">Prepare &amp; Send via Gmail</button>
+<button class="sec-btn" type="button" onclick="openRemovalMailto('en')">Mail App</button>
 <button class="sec-btn" type="button" onclick="copyRemovalText('en',this)">Copy Request</button>
 </div>
 <div id="en-msg" class="form-msg" role="status" aria-live="polite"></div>
@@ -316,8 +318,8 @@ html[lang="ar"] .inline-en { display:none; }
 </div>
 <div class="field"><label for="ar-reason">تفاصيل الطلب *</label><textarea id="ar-reason" rows="3" required placeholder="اذكر تفاصيل طلب الإزالة أو التصحيح..."></textarea></div>
 <div class="btn-row">
-<button id="ar-submit" class="cta-btn" type="submit">إرسال طلب الإزالة</button>
-<button class="sec-btn" type="button" onclick="openRemovalGmail('ar')">إرسال عبر Gmail</button>
+<button id="ar-submit" class="cta-btn" type="submit">تجهيز وإرسال عبر Gmail</button>
+<button class="sec-btn" type="button" onclick="openRemovalMailto('ar')">تطبيق البريد</button>
 <button class="sec-btn" type="button" onclick="copyRemovalText('ar',this)">نسخ تفاصيل الطلب</button>
 </div>
 <div id="ar-msg" class="form-msg" role="status" aria-live="polite"></div>
@@ -344,7 +346,7 @@ html[lang="ar"] .inline-en { display:none; }
 
 <footer>
 <div class="footer-inner">
-<div class="footer-brand"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Unknown Numbers" /><div><strong style="display:block;">Unknown Numbers Team</strong><span style="font-size:0.78rem; color:#94A3B8;">&copy; 2026 Unknown Numbers Team &bull; com.unknownnumbers.unknown_numbers</span></div></div>
+<div class="footer-brand"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Unknown Numbers" /><div><strong style="display:block;">Unknown Numbers Team</strong><span dir="ltr" style="display:inline-block; font-size:0.78rem; color:#94A3B8;">&copy; 2026 Unknown Numbers Team &bull; com.unknownnumbers.unknown_numbers</span></div></div>
 <div class="footer-links">
 <a href="#privacy" onclick="return goSection('privacy')"><span class="inline-en">Privacy Policy</span><span class="inline-ar">سياسة الخصوصية</span></a>
 <a href="#terms" onclick="return goSection('terms')"><span class="inline-en">Terms of Use</span><span class="inline-ar">شروط الاستخدام</span></a>
@@ -361,13 +363,15 @@ function setLang(lang){var isAr=(lang==='ar');document.documentElement.lang=isAr
 function getFormValues(lang){return{phone:(document.getElementById(lang+'-phone').value||'').trim(),type:(document.getElementById(lang+'-type').value||'').trim(),name:(document.getElementById(lang+'-name').value||'').trim(),email:(document.getElementById(lang+'-email').value||'').trim(),reason:(document.getElementById(lang+'-reason').value||'').trim()};}
 function formatBody(lang,v,refId){return(lang==='ar'?'رقم المرجع: '+refId+'\nنوع الطلب: '+v.type+'\nرقم الهاتف: '+(v.phone||'-')+'\nالاسم: '+(v.name||'-')+'\nالبريد للرد: '+(v.email||'-')+'\nالتفاصيل: '+(v.reason||'-'):'Reference: '+refId+'\nRequest Type: '+v.type+'\nPhone Number: '+(v.phone||'-')+'\nName: '+(v.name||'-')+'\nReply Email: '+(v.email||'-')+'\nDetails: '+(v.reason||'-'));}
 function buildGmailUrl(lang,v,refId){var subj=lang==='ar'?'طلب إزالة/تصحيح رقم ('+refId+')':'Number Removal Request ('+refId+')';return'https://mail.google.com/mail/?view=cm&fs=1&to=tab9tab9tab@gmail.com&su='+encodeURIComponent(subj)+'&body='+encodeURIComponent(formatBody(lang,v,refId));}
-function openRemovalGmail(lang){var v=getFormValues(lang);var refId='UN-'+Math.floor(100000+Math.random()*900000);window.open(buildGmailUrl(lang,v,refId),'_blank','noopener');}
+function buildMailtoUrl(lang,v,refId){var subj=lang==='ar'?'طلب إزالة/تصحيح رقم ('+refId+')':'Number Removal Request ('+refId+')';return'mailto:tab9tab9tab@gmail.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(formatBody(lang,v,refId));}
+function openRemovalMailto(lang){var v=getFormValues(lang);var refId='UN-'+Math.floor(100000+Math.random()*900000);window.location.href=buildMailtoUrl(lang,v,refId);}
 function copyText(txt,cb){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(cb).catch(function(){fallbackCopy(txt);cb();});}else{fallbackCopy(txt);cb();}}
 function fallbackCopy(txt){var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);}
 function copyEmail(btn,lang){var orig=btn.textContent;copyText('tab9tab9tab@gmail.com',function(){btn.textContent=lang==='ar'?'تم نسخ البريد':'Copied!';setTimeout(function(){btn.textContent=orig;},2200);});}
-function copyRemovalText(lang,btn){var v=getFormValues(lang);var refId='UN-'+Math.floor(100000+Math.random()*900000);var payload=(lang==='ar'?'البريد: tab9tab9tab@gmail.com\n':'To: tab9tab9tab@gmail.com\n')+formatBody(lang,v,refId);var orig=btn.textContent;copyText(payload,function(){btn.textContent=lang==='ar'?'تم النسخ':'Copied!';setTimeout(function(){btn.textContent=orig;},2200);});}
-async function submitRemoval(ev,lang){ev.preventDefault();var v=getFormValues(lang);var msg=document.getElementById(lang+'-msg');var btn=document.getElementById(lang+'-submit');if(v.phone.replace(/[^\d]/g,'').length<7){msg.className='form-msg err';msg.textContent=lang==='ar'?'يرجى إدخال رقم هاتف صحيح مع رمز الدولة.':'Please enter a valid phone number including country code.';return false;}var refId='UN-'+Math.floor(100000+Math.random()*900000);btn.disabled=true;var orig=btn.textContent;btn.textContent=lang==='ar'?'جاري إرسال الطلب...':'Submitting...';try{var resp=await fetch('https://unknown-numbers.site/api/data-removal',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:v.name,email:v.email,phone:v.phone,reason:'['+v.type+' | '+refId+'] '+v.reason})});var data=await resp.json().catch(function(){return{};});if(resp.ok&&(data.success!==false)){var safePhone=v.phone.replace(/[<>&"']/g,'');msg.className='form-msg ok';msg.innerHTML=lang==='ar'?'<strong>تم استلام طلبك بنجاح.</strong> رقم المرجع: <code>'+refId+'</code>. ستتم مراجعة الرقم ('+safePhone+') والرد على بريدك خلال 7 إلى 14 يوم عمل.':'<strong>Request received successfully.</strong> Reference ID: <code>'+refId+'</code>. We will review '+safePhone+' and respond to your email within 7 to 14 business days.';document.getElementById('form-'+lang).reset();}else{throw new Error('Server rejected');}}catch(err){var gUrl=buildGmailUrl(lang,v,refId);msg.className='form-msg warn';msg.innerHTML=lang==='ar'?'تعذّر الإرسال المباشر حالياً — يمكنك إرسال طلبك فوراً (مرجع <code>'+refId+'</code>) عبر الزر أدناه:<br/><a class="cta-btn" style="margin-top:10px;" href="'+gUrl+'" target="_blank" rel="noopener">إكمال الإرسال عبر Gmail</a>':'Direct submission is temporarily unavailable — send your pre-filled request (Ref <code>'+refId+'</code>) immediately:<br/><a class="cta-btn" style="margin-top:10px;" href="'+gUrl+'" target="_blank" rel="noopener">Send via Gmail</a>';}finally{btn.disabled=false;btn.textContent=orig;}return false;}
-(function(){var l=document.querySelector('link[rel=icon]');if(l){var imgs=document.querySelectorAll('.brand img,.footer-brand img');for(var i=0;i<imgs.length;i++)imgs[i].src=l.href;}var q=new URLSearchParams(window.location.search).get('lang');if(q==='ar'||q==='en'){setLang(q);return;}try{var s=localStorage.getItem('unknown_numbers_legal_lang');if(s==='ar'||s==='en'){setLang(s);return;}}catch(e){}setLang('en');})();
+function copyRemovalText(lang,btn,fixedRef){var v=getFormValues(lang);var refId=fixedRef||('UN-'+Math.floor(100000+Math.random()*900000));var payload=(lang==='ar'?'البريد: tab9tab9tab@gmail.com\n':'To: tab9tab9tab@gmail.com\n')+formatBody(lang,v,refId);var orig=btn.textContent;copyText(payload,function(){btn.textContent=lang==='ar'?'تم النسخ':'Copied!';setTimeout(function(){btn.textContent=orig;},2200);});}
+function normalizeDigits(s){return (s||'').replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-0x0660);}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-0x06F0);});}
+function submitRemoval(ev,lang){ev.preventDefault();var v=getFormValues(lang);var msg=document.getElementById(lang+'-msg');if(normalizeDigits(v.phone).replace(/[^\d]/g,'').length<7){msg.className='form-msg err';msg.textContent=lang==='ar'?'يرجى إدخال رقم هاتف صحيح مع رمز الدولة.':'Please enter a valid phone number including country code.';return false;}var refId='UN-'+Math.floor(100000+Math.random()*900000);var gUrl=buildGmailUrl(lang,v,refId);var mUrl=buildMailtoUrl(lang,v,refId);var safePhone=v.phone.replace(/[<>&"']/g,'');window.open(gUrl,'_blank','noopener');msg.className='form-msg ok';msg.innerHTML=(lang==='ar'?'<strong>تم تجهيز طلبك بنجاح</strong> — رقم المرجع: <code>'+refId+'</code><br/>تم فتح Gmail معبّأً بتفاصيل الرقم (<code>'+safePhone+'</code>) لإرساله إلى <code>tab9tab9tab@gmail.com</code>. اضغط «إرسال» في Gmail، أو استخدم أحد البدائل أدناه:<div class="btn-row" style="margin-top:10px;"><a class="cta-btn" href="'+gUrl+'" target="_blank" rel="noopener">فتح Gmail</a><a class="sec-btn" href="'+mUrl+'">تطبيق البريد</a><button class="sec-btn" type="button" onclick="copyRemovalText(\'ar\',this,\''+refId+'\')">نسخ نص الطلب</button></div>':'<strong>Request prepared successfully</strong> — Reference ID: <code>'+refId+'</code><br/>Gmail Compose has been opened pre-filled for <code>'+safePhone+'</code> to <code>tab9tab9tab@gmail.com</code>. Press Send in Gmail, or use any option below:<div class="btn-row" style="margin-top:10px;"><a class="cta-btn" href="'+gUrl+'" target="_blank" rel="noopener">Open Gmail</a><a class="sec-btn" href="'+mUrl+'">Mail App</a><button class="sec-btn" type="button" onclick="copyRemovalText(\'en\',this,\''+refId+'\')">Copy Request</button></div>');return false;}
+(function(){var l=document.querySelector('link[rel=icon]');if(l){var imgs=document.querySelectorAll('.brand img,.footer-brand img');for(var i=0;i<imgs.length;i++)imgs[i].src=l.href;}var q=new URLSearchParams(window.location.search).get('lang');var initLang='en';if(q==='ar'||q==='en'){initLang=q;}else{try{var s=localStorage.getItem('unknown_numbers_legal_lang');if(s==='ar'||s==='en')initLang=s;else if((navigator.language||'').toLowerCase().indexOf('ar')===0)initLang='ar';}catch(e){}}setLang(initLang);var h=(window.location.hash||'').replace('#','');var hashMap={'data-safety':'safety','privacy':'privacy','terms':'terms','data-removal':'removal','contact':'contact'};if(hashMap[h]){setTimeout(function(){goSection(hashMap[h]);},120);}})();
 </script>
 </body>
 </html>
